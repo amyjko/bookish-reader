@@ -1,5 +1,14 @@
 # Bookish Reader change log
 
+## 0.6.1 2026-11-28
+
+- Updated to Bookish 0.12.0. Bound books look the same (all 180 pages of the six books we publish were compared, pixel for pixel), but their search and index improve:
+    - Search no longer puts stray spaces around formatted words, so phrases that cross formatting match.
+    - The index lists whole words: contractions aren't split into fragments like "didn", accented names like "Rodríguez" are indexed whole, and possessives ("children’s") are indexed under their word.
+    - A chapter that uses a word like "constructor" no longer crashes the index page.
+    - Word counts and reading times no longer count stray punctuation.
+- Symbols (`@name`) stay symbols when a book is edited in Bookish, including lines of symbols that build tables and headers.
+
 ## 0.6.0 2026-11-14
 
 - Images are now published as WebP, which cuts a book's image weight by about 90%. Critically Conscious Computing's images went from 212 MB to 20 MB per edition. The binder renames `figure.png` to `figure.webp` in the built copy and rewrites the book's references to match. Your source files don't change. The cover becomes a JPEG instead (or stays a PNG if it has transparency), because it is also the social preview image. GIFs and SVGs are copied unchanged. Set `"format": "original"` under `images` in `bookish.json` to keep the old behaviour.
