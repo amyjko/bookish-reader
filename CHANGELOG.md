@@ -1,5 +1,12 @@
 # Bookish Reader change log
 
+## 0.7.0 2026-12-05
+
+- Updated to Bookish 0.13.0, and books are now checked by `bookish-press/LocalBook`, the same loader Bookish's import script uses. Bound books are unchanged, byte for byte.
+- Problems in a book are listed one per line, with where they are, such as `theme.dark: Unrecognized key: "linkColour"`.
+- More of book.json is checked: themes must use real setting names, and `headers`, an `images.media` image, and a `null` `base` are now accepted.
+- The binder no longer depends on ajv.
+
 ## 0.6.2 2026-12-05
 
 - Updated to Bookish 0.12.1:
