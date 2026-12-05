@@ -1,5 +1,11 @@
 # Bookish Reader change log
 
+## 0.6.2 2026-12-05
+
+- Updated to Bookish 0.12.1:
+    - The default themes now meet WCAG AA contrast (4.5:1) for text in light and dark mode. Books that store their own theme keep their colors; books without one (here, Informatics Teaching Guide) pick up the new defaults.
+    - Unclosed formatting and malformed links show the parser's message, such as "Error: Unclosed *", instead of "Unknown segment type node=[object Object]".
+
 ## 0.6.1 2026-11-28
 
 - Updated to Bookish 0.12.0. Bound books look the same (all 180 pages of the six books we publish were compared, pixel for pixel), but their search and index improve:
