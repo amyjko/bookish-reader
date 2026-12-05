@@ -11,9 +11,7 @@ import {
     renameSync,
 } from 'fs';
 import path from 'path';
-import AjvModule from 'ajv';
-import addFormatsModule from 'ajv-formats';
-import Schema from 'bookish-press/Schema';
+import { readLocalEdition } from 'bookish-press/LocalBook';
 import { execSync } from 'child_process';
 import sharp from 'sharp';
 
@@ -161,72 +159,19 @@ async function prepareEdition(specPath) {
     console.log(`\nPreparing edition from ${specPath}...`);
     console.log("Let's make sure this is a valid book...");
 
-    const bookJSON = JSON.parse(readFileSync(specPath, 'utf8'));
-
-    const Ajv = AjvModule;
-    const addFormats = addFormatsModule.default;
-    const validator = new Ajv({
-        strictTuples: false,
-        allErrors: true,
-        allowUnionTypes: true,
-    });
-    addFormats(validator);
-
-    if (!validator.validate(Schema, bookJSON)) {
-        console.error('Uh oh, the book JSON has some problems.');
-        console.error(validator.errors);
+    const { edition, chapters, errors } = readLocalEdition(specPath);
+    if (edition === undefined || errors.length > 0) {
+        console.error('Uh oh, the book has some problems:');
+        for (const error of errors) console.error(`  ${error}`);
         cleanAndExit('Fix them, then try again.');
     }
 
-    console.log(
-        "Found your book! Let's check the chapters/ folder for chapters...",
-    );
+    // The reader loads each chapter's text from the edition.
+    const bookJSON = edition;
+    for (const chapter of bookJSON.chapters)
+        chapter.text = chapters.get(chapter.id);
 
     const bookFolderPath = path.dirname(specPath);
-    const chaptersPath = `${bookFolderPath}/chapters`;
-
-    if (!existsSync(chaptersPath)) {
-        cleanAndExit(`There is no chapters/ folder next to ${specPath}`);
-    }
-
-    for (const file of readdirSync(chaptersPath, 'utf8')) {
-        if (file.endsWith('.bd')) {
-            const chapterID = file.split('.')[0];
-            console.log(`Found chapter ${file}`);
-            const chapterText = readFileSync(`${chaptersPath}/${file}`, 'utf8');
-            let matchingChapter = undefined;
-            for (const chapter of bookJSON.chapters) {
-                if (chapter.id === chapterID) {
-                    matchingChapter = chapter;
-                    break;
-                }
-            }
-            if (matchingChapter) {
-                console.log('Found the matching chapter!');
-                matchingChapter.text = chapterText;
-            } else {
-                cleanAndExit(`Couldn't find the chapter with ID ${chapterID}`);
-            }
-        }
-    }
-
-    console.log("Let's make sure we found the text for each chapter...");
-
-    let foundAll = true;
-    for (const chapter of bookJSON.chapters) {
-        if (chapter.text === undefined) {
-            console.error(
-                `Couldn't find text of chapter "${chapter.id}". Are you sure there's a file "chapters/${chapter.id}.bd"?`,
-            );
-            foundAll = false;
-        }
-    }
-
-    if (!foundAll) {
-        cleanAndExit(
-            "Quitting, couldn't find all the chapter text. Check the errors above.",
-        );
-    }
 
     console.log('Found the text for every chapter in the book.');
 
