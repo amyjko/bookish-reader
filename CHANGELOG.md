@@ -1,5 +1,9 @@
 # Bookish Reader change log
 
+## 0.7.2 2026-12-25
+
+- Updated to Bookish 0.15.0, which replaces syntax that Svelte has deprecated and needs Svelte 5.57.1 or later. Bound books are unchanged.
+
 ## 0.7.1 2026-12-25
 
 - Updated to Bookish 0.14.0, whose package has a new internal layout and now ships its components as TypeScript. Bound books are unchanged.

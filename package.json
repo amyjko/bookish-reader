@@ -1,6 +1,6 @@
 {
     "name": "bookish-reader",
-    "version": "0.7.1",
+    "version": "0.7.2",
     "private": true,
     "engines": {
         "node": "^24.12"
@@ -26,7 +26,7 @@
         "vite": "^8.0.12"
     },
     "dependencies": {
-        "bookish-press": "^0.14.0",
+        "bookish-press": "^0.15.0",
         "sharp": "^0.34"
     },
     "type": "module",
