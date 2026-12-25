@@ -1,5 +1,9 @@
 # Bookish Reader change log
 
+## 0.7.1 2026-12-25
+
+- Updated to Bookish 0.14.0, whose package has a new internal layout and now ships its components as TypeScript. Bound books are unchanged.
+
 ## 0.7.0 2026-12-05
 
 - Updated to Bookish 0.13.0, and books are now checked by `bookish-press/LocalBook`, the same loader Bookish's import script uses. Bound books are unchanged, byte for byte.
